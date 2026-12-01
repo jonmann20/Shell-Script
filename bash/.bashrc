@@ -272,6 +272,16 @@ alias prs='git pull --recurse-submodules'
 alias gitk='gitk --all &'
 alias ac='git add -A; git commit -m "$@"'
 
+# Load Git completion if not already loaded
+if ! declare -F __git_complete >/dev/null; then
+    source /usr/share/bash-completion/completions/git
+fi
+
+# Register Git alias completions
+__git_complete br _git_branch
+__git_complete sw _git_switch
+__git_complete ch _git_switch
+
 acp() {
 	git add -A
 	git commit -m "$@"
